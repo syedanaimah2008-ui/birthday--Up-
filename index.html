@@ -1,0 +1,151 @@
+<!DOCTYPE html>  <html>  <head>    <title>Fun Birthday Surprise 🎉</title>    <style>  
+  
+    body {  
+  
+      font-family: Arial;  
+  
+      text-align: center;  
+  
+      background: linear-gradient(135deg, #ffe6f0, #ffd1b3);  
+  
+      overflow: hidden;  
+  
+      margin: 0;  
+  
+      padding: 0;  
+  
+    }  
+  
+    input,  
+  
+    button {  
+  
+      font-size: 18px;  
+  
+      padding: 10px;  
+  
+      margin: 10px;  
+  
+      border-radius: 5px;  
+  
+      border: none;  
+  
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);  
+  
+    }  
+  
+    button {  
+  
+      background: #ff4081;  
+  
+      color: white;  
+  
+      cursor: pointer;  
+  
+      transition: 0.3s;  
+  
+    }  
+  
+    button:hover {  
+      background: #e040fb;  
+    }  
+  
+    #result {  
+      font-size: 22px;  
+      color: #d81b60;  
+      margin-top: 20px;  
+    }  
+  
+    .hidden {  
+      display: none;  
+    }  
+  
+    /* Floating hearts & emojis */  
+    .floating {  
+      position: absolute;  
+      bottom: -50px;  
+      font-size: 15px;  
+      animation: floatUp linear infinite;  
+      pointer-events: none;  
+    }  
+  
+    @keyframes floatUp {  
+      0% {  
+        transform: translateY(0) rotate(0deg);  
+        opacity: 1;  
+      }  
+  
+      100% {  
+        transform: translateY(-400px) rotate(360deg);  
+        opacity: 0;  
+      }  
+    }  
+  </style>  </head>  <body>    <!-- Step 1: Name Input -->    <div id="step1">  <h2 style="color:#d81b60;">🎉 Birthday Fun Challenge 🎉</h2>  
+
+<p style="color:#ff4081;">Enter your name to start the fun 😄</p>  
+
+<input type="text" id="name" placeholder="Your name">  
+
+<br>  
+
+<button onclick="startCountdown()">Start Fun</button>
+
+  </div>    <!-- Step 2: Countdown -->    <div id="step2" class="hidden">  <h2 style="color:#d81b60;">⏳ Getting Ready... ⏳</h2>  
+
+<p id="countdown" style="color:#ff4081;">3</p>
+
+  </div>    <!-- Step 3: Surprise -->    <div id="step3" class="hidden">  <h1 style="color:#d81b60;">🎂 HAPPY BIRTHDAY 🎂</h1>  
+
+<p id="message"></p>
+
+  </div>    <script>  
+    function startCountdown() {  
+      var name = document.getElementById("name").value.trim();  
+      if (name === "") {  
+        alert("Please enter your name 😜");  
+        return;  
+      }  
+      document.getElementById("step1").classList.add("hidden");  
+      document.getElementById("step2").classList.remove("hidden");  
+      var count = 3;  
+      var countdownEl = document.getElementById("countdown");  
+      var timer = setInterval(function() {  
+        countdownEl.innerHTML = count + " 🎈";  
+        count--;  
+        if (count < 0) {  
+          clearInterval(timer);  
+          showBirthday(name);  
+        }  
+      }, 1000);  
+    }  
+  
+    function showBirthday(name) {  
+      document.getElementById("step2").classList.add("hidden");  
+      document.getElementById("step3").classList.remove("hidden");  
+      // Colorful message  
+      document.getElementById("message").innerHTML = `<span style="color:#D500F9; font-size:24px;">😱 ${name} happy birthday to you 🎉🥳🎁! 🎉</span><br>  
+  
+      <span style="color:#AB47BC;">" 🎉 I hope your day is packed with laughter, yummy food, and all the things that make you smile. Another year older, but let’s be honest—you’re still as awesome as ever! 😎 May this year bring you fun adventures, cool memories, and everything you’ve been wishing for. So go ahead, enjoy your day to the fullest, and make it one to remember! 🥳”! ✨</span>`;  
+      // Hearts & emojis  
+      createFloating(10, "❤️");  
+      createFloating(10, "🎉");  
+      createFloating(10, "🥳");  
+    }  
+  
+    function createFloating(number, char) {  
+      for (var i = 0; i < number; i++) {  
+        var f = document.createElement("div");  
+        f.className = "floating";  
+        f.style.left = Math.random() * window.innerWidth + "px";  
+        f.style.fontSize = (10 + Math.random() * 10) + "px";  
+        f.style.animationDuration = (3 + Math.random() * 3) + "s";  
+        f.innerHTML = char;  
+        document.body.appendChild(f);  
+        setTimeout((function(x) {  
+          return function() {  
+            x.remove();  
+          }  
+        })(f), 6000);  
+      }  
+    }  
+  </script>  </body>  </html>
